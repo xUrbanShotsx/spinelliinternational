@@ -1,0 +1,13 @@
+import OfficesMap from "@/components/OfficesMap";
+
+export const metadata = { title: "Offices | Spinelli International" };
+
+export default function Offices() {
+  return (
+    <div className="wrap pb-[100px] pt-[140px]">
+      <h1 className="h-display lg mb-3">Our offices.</h1>
+      <p className="mb-14 max-w-[560px] text-[16px] leading-[26px] text-ink/80">Local knowledge, global reach. Find the Spinelli International office nearest you.</p>
+      <OfficesMap />
+    </div>
+  );
+}
