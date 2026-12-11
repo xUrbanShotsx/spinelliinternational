@@ -9,7 +9,7 @@ import ArrowLink from "@/components/Arrow";
 import { img, news, offices } from "@/lib/data";
 
 const cols = [["Property", "/property", "villa1"], ["Sell With Us", "/sell-with-us", "interior"], ["Projects", "/property?s=projects", "tower"], ["People", "/team", "lounge"]] as const;
-const press = ["FINANCIAL TIMES", "Forbes", "Robb Report", "Bloomberg", "The Times", "Wallpaper*", "ARCHITECTURAL DIGEST", "BOSS", "CNBC", "Gulf News", "Tatler", "COUNTRY & TOWN HOUSE"];
+const press = ["FINANCIAL TIMES", "Forbes", "Robb Report", "Bloomberg", "The Times", "Wallpaper*", "ARCHITECTURAL DIGEST", "BOSS", "CNBC", "Gulf News", "Tatler", "COUNTRY & TOWN HOUSE", "CNN"];
 
 export default function Home() {
   return (
@@ -17,14 +17,14 @@ export default function Home() {
       <HeroSlider />
 
       {/* tcdi: statement + story */}
-      <section className="wrap bg-white pt-[100px]">
+      <section className="wrap bg-white pb-[6px] pt-[100px]">
         <Reveal>
-          <h2 className="h-display max-w-[739px]">Spinelli International is a privately owned, non-franchised real estate network across Europe, the Middle East, Asia Pacific and the Americas — connected by one brand, one buyer network and one standard of execution.</h2>
+          <h2 className="h-display max-w-[739px]">Spinelli International is a privately owned, non-franchised real estate network across Europe, the Middle East and Asia Pacific — connected by one brand, one buyer network and one standard of execution.</h2>
         </Reveal>
-        <div className="mt-[45px] grid gap-y-10 lg:grid-cols-[55fr_32fr] lg:justify-between">
+        <div className="mt-[45px] grid gap-y-10 lg:grid-cols-[55%_32%] lg:justify-between">
           <div>
-            <div className="flex gap-[140px] eyebrow !text-[9px]"><span>The Deal</span><span className="font-normal normal-case !tracking-[0.2px] !text-[11px]">Since 2024</span></div>
-            <Reveal className="mt-[100px]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={img("modern", 1600)} alt="" className="aspect-square w-full object-cover" /></Reveal>
+            <div className="flex gap-[140px] eyebrow !text-[9px] leading-[22px]"><span>The Deal</span><span className="font-normal normal-case !tracking-[0.2px] !text-[11px]">Since 2024</span></div>
+            <Reveal className="mt-[110px]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={img("modern", 1600)} alt="" className="aspect-square w-full object-cover" /></Reveal>
           </div>
           <div>
             <p className="max-w-[430px] text-[12px] leading-[18px]">Founded in London in 2024, Spinelli International was built to change how property is marketed, negotiated and sold across borders. Today, our offices operate as one connected network, sharing buyers, strategy, creative and market intelligence so every property has a wider field of opportunity.</p>
@@ -36,13 +36,13 @@ export default function Home() {
 
       {/* cta-columns */}
       <section className="wrap bg-white py-[100px]">
-        <Reveal><p className="h-display max-w-[520px] text-ink/60">We pride ourselves on having the highest acumen in property, marketing, advocacy and negotiation.</p></Reveal>
-        <div className="mt-[130px] grid grid-cols-2 gap-x-[50px] gap-y-12 lg:grid-cols-4">
+        <Reveal><p className="max-w-[400px] text-[18px] leading-[26px] text-ink/60">We pride ourselves on having the highest acumen in property, marketing, advocacy and negotiation.</p></Reveal>
+        <div className="mt-[119px] grid grid-cols-2 gap-x-[50px] gap-y-12 lg:grid-cols-[repeat(4,296px)]">
           {cols.map(([t, h, im], n) => (
-            <Reveal key={t} delay={n * 100} className={["", "lg:pt-12", "lg:pt-6", "lg:pt-20"][n]}>
+            <Reveal key={t} delay={n * 100} className={["", "lg:pt-[1px]", "lg:pt-[4px]", "lg:pt-[9px]"][n]}>
               <Link href={h} className="group block">
                 <div className="img-zoom aspect-[296/370] bg-stone">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={img(im, 800)} alt={t} className="h-full w-full object-cover" /></div>
-                <p className="eyebrow mt-5 !text-[9px]">{t}</p>
+                <p className="eyebrow mt-[29px] !text-[9px]">{t}</p>
               </Link>
             </Reveal>
           ))}
@@ -52,7 +52,7 @@ export default function Home() {
       <RecordSlider />
 
       {/* offices-map */}
-      <section className="relative h-[860px] overflow-hidden bg-[#ebebeb]">
+      <section className="relative h-[900px] overflow-hidden bg-[#ebebeb]">
         <div className="wrap relative z-10 pt-20">
           <h2 className="text-[20px] font-medium leading-[28px]">A connected private network.</h2>
           <p className="mt-5 max-w-[270px] text-[11px] leading-[17px]">With {offices.length} locations across Europe, the Middle East, Asia Pacific and the Americas, Spinelli International gives every campaign the advantage of local market knowledge backed by a wider buyer network. One brand. One database. One standard from appraisal to negotiation.</p>
@@ -63,7 +63,7 @@ export default function Home() {
 
       {/* featured */}
       <section className="wrap bg-white pb-[100px] pt-20">
-        <h2 className="h-display mb-10">Property done properly.</h2>
+        <h2 className="h-display mb-12">Property done properly.</h2>
         <PropertySearch limit={4} showMore />
       </section>
 
@@ -75,7 +75,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/25" />
           <h2 className="h-display absolute bottom-[200px] left-5 text-white md:left-12">Act local. Think Global.</h2>
         </div>
-        <div className="wrap -mt-[280px] grid gap-10 lg:grid-cols-[30fr_56fr] lg:justify-between">
+        <div className="wrap -mt-[280px] grid gap-10 lg:grid-cols-[30%_56%] lg:justify-between">
           <div className="flex flex-col justify-between">
             <Reveal>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={img("interior", 900)} alt="" className="aspect-square w-full object-cover" /></Reveal>
             <div className="mt-24 md:mt-[200px]">
@@ -88,14 +88,14 @@ export default function Home() {
       </section>
 
       {/* social-slider */}
-      <section className="wrap bg-white pb-[100px]">
+      <section className="wrap bg-white pb-[100px] pt-[90px]">
         <Reveal><h2 className="text-[20px] font-medium leading-[28px]">The Spinelli Advantage.<br />In 2026 alone, Spinelli International generated:</h2></Reveal>
-        <div className="mt-14"><Stats /></div>
+        <div className="mt-[33px]"><Stats /></div>
       </section>
 
       {/* press */}
       <section className="wrap bg-white pb-[100px]">
-        <div className="border-t border-line pt-8">
+        <div className="border-t border-line pt-[112px]">
           <p className="eyebrow !text-[9px]">Selected Press</p>
           <div className="mt-10 grid grid-cols-2 items-center gap-y-10 text-center md:grid-cols-6">
             {press.map((p, i) => <span key={p} className={`px-2 text-[16px] tracking-[0.04em] text-[#9a9a9a] ${i % 3 === 0 ? "font-serif" : i % 3 === 1 ? "font-bold tracking-[0.12em]" : "font-light tracking-[0.1em]"}`}>{p}</span>)}
@@ -120,7 +120,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={100}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={news[0].image} alt="" className="aspect-[699/482] w-full object-cover" /></Reveal>
         </div>
-        <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-[55px] grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {news.slice(1).concat(news[0]).map((n, k) => (
             <Reveal key={n.slug + k} delay={k * 90}>
               <Link href="/news" className="group block">

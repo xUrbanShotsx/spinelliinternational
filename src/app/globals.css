@@ -32,8 +32,10 @@ button { font: inherit; letter-spacing: inherit; cursor: pointer; }
 img { display: block; }
 ::selection { background: #333; color: #fff; }
 
-.wrap { width: 100%; max-width: 1536px; margin: 0 auto; padding: 0 48px; }
-@media (max-width: 768px) { .wrap { padding: 0 20px; } }
+@layer components {
+  .wrap { width: 100%; max-width: 1536px; margin-left: auto; margin-right: auto; padding-left: 48px; padding-right: 48px; }
+  @media (max-width: 768px) { .wrap { padding-left: 20px; padding-right: 20px; } }
+}
 
 .h-display { font-size: 32px; line-height: 42px; font-weight: 500; letter-spacing: 0.3px; }
 .h-display.lg { font-size: 32px; line-height: 42px; }

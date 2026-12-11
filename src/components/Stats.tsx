@@ -19,11 +19,11 @@ export default function Stats() {
     return () => io.disconnect();
   }, []);
   return (
-    <dl ref={ref} className="grid max-w-[420px] grid-cols-[170px_1fr] gap-y-[6px]">
+    <dl ref={ref} className="grid max-w-[420px] grid-cols-[170px_1fr] gap-y-0">
       {rows.map(([l, n]) => (
         <div key={l} className="contents">
-          <dt className="eyebrow !text-[9px]">{l}</dt>
-          <dd className="text-[11px] font-medium tracking-[0.5px]">{(n * p).toFixed(1)}M+</dd>
+          <dt className="eyebrow !text-[9px] leading-[20px]">{l}</dt>
+          <dd className="text-[11px] font-medium leading-[20px] tracking-[0.5px]">{(n * p).toFixed(1)}M+</dd>
         </div>
       ))}
     </dl>

@@ -74,7 +74,7 @@ export default function PropertySearch({ initialStatus = "buy", initialRegion = 
       </div>
 
       {results.length ? (
-        <div className="mt-12 space-y-12">
+        <div className="mt-[72px] space-y-[45px]">
           {Array.from({ length: Math.ceil(results.length / 2) }, (_, row) => {
             const pair = results.slice(row * 2, row * 2 + 2);
             const flip = row % 2 === 1;
@@ -86,7 +86,7 @@ export default function PropertySearch({ initialStatus = "buy", initialRegion = 
           })}
         </div>
       ) : <p className="py-24 text-center text-mute">No properties match your search.</p>}
-      {showMore && <div className="mt-16"><ArrowLink href="/property">View All</ArrowLink></div>}
+      {showMore && <div className="mt-[50px]"><ArrowLink href="/property">View All</ArrowLink></div>}
     </div>
   );
 }
