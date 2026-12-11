@@ -19,15 +19,15 @@ export default function Home() {
       {/* tcdi: statement + story */}
       <section className="wrap bg-white pb-[6px] pt-[100px]">
         <Reveal>
-          <h2 className="h-display max-w-[739px]">Spinelli International is a privately owned, non-franchised real estate network across Europe, the Middle East and Asia Pacific — connected by one brand, one buyer network and one standard of execution.</h2>
+          <h2 className="h-display min-h-[210px] max-w-[739px]">Spinelli International connects Australian buyers to exceptional international projects — backed by more than a decade of New South Wales real estate experience.</h2>
         </Reveal>
         <div className="mt-[45px] grid gap-y-10 lg:grid-cols-[55%_32%] lg:justify-between">
           <div>
-            <div className="flex gap-[140px] eyebrow !text-[9px] leading-[22px]"><span>The Deal</span><span className="font-normal normal-case !tracking-[0.2px] !text-[11px]">Since 2024</span></div>
+            <div className="flex gap-[140px] eyebrow !text-[9px] leading-[22px]"><span>The Deal</span><span className="font-normal normal-case !tracking-[0.2px] !text-[11px]">Since 2014</span></div>
             <Reveal className="mt-[110px]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={img("modern", 1600)} alt="" className="aspect-square w-full object-cover" /></Reveal>
           </div>
           <div>
-            <p className="max-w-[430px] text-[12px] leading-[18px]">Founded in London in 2024, Spinelli International was built to change how property is marketed, negotiated and sold across borders. Today, our offices operate as one connected network, sharing buyers, strategy, creative and market intelligence so every property has a wider field of opportunity.</p>
+            <p className="max-w-[430px] text-[12px] leading-[18px]">Spinelli was established in New South Wales over 12 years ago. In 2026 we launched our first program connecting Australian buyers to international projects, partnering with leading developers abroad — beginning with DAMAC — so Australians can access the world’s best new developments with a team they already trust.</p>
             <ArrowLink href="/about" className="mt-12">Our Story</ArrowLink>
             <Reveal className="mt-[120px]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={img("lounge", 1000)} alt="" className="aspect-[430/526] w-full max-w-[430px] object-cover" /></Reveal>
           </div>

@@ -14,8 +14,8 @@ export default function About() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={img("glass", 2400)} alt="" className="h-[70svh] w-full object-cover" />
       <section className="wrap grid gap-12 py-[100px] lg:grid-cols-2">
-        <Reveal><p className="eyebrow text-mute">Since 2024</p></Reveal>
-        <Reveal delay={120}><p className="lead text-ink/85">Spinelli International connects buyers and sellers across borders. Our offices operate as one connected network, sharing buyers, strategy, creative and market intelligence so every property has a wider field of opportunity. We are privately owned and non-franchised — every office, every agent, one standard.</p></Reveal>
+        <Reveal><p className="eyebrow text-mute">Since 2014</p></Reveal>
+        <Reveal delay={120}><p className="lead text-ink/85">Spinelli is a New South Wales real estate business established over 12 years ago. In 2026 we began Spinelli International, our first program connecting Australian buyers to international projects. We partner with leading developers overseas — currently DAMAC — and work with buyers through a referral program, providing local guidance from first enquiry through to settlement.</p></Reveal>
       </section>
       <section className="wrap pb-[120px]"><Stats /></section>
     </>

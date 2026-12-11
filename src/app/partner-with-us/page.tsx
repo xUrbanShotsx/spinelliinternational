@@ -6,7 +6,7 @@ export const metadata = { title: "Partner With Us | Spinelli International" };
 
 const steps = [
   ["01", "Partner", "We align with leading developers and agree exclusive or non-exclusive international distribution of their projects."],
-  ["02", "Market", "Cinematic creative, regional campaigns and our private buyer network put your inventory in front of qualified overseas buyers."],
+  ["02", "Market", "Cinematic creative, regional campaigns and our private buyer network put your inventory in front of qualified Australian buyers."],
   ["03", "Refer", "Buyers are introduced through our referral program, with every lead tracked from first enquiry to handover."],
   ["04", "Close", "Our directors guide each buyer through reservation and sale, while the developer manages contracts and delivery."],
 ];
@@ -18,11 +18,11 @@ export default function Partner() {
       <section className="relative mt-6 h-[70svh] min-h-[420px] bg-black text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img("tower", 2200)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
-        <div className="wrap relative flex h-full items-end pb-14"><h1 className="h-display max-w-[680px]">Partner with us. Reach the world&apos;s buyers.</h1></div>
+        <div className="wrap relative flex h-full items-end pb-14"><h1 className="h-display max-w-[680px]">Partner with us. Reach Australian buyers.</h1></div>
       </section>
 
       <section className="wrap py-[100px]">
-        <Reveal><p className="h-display max-w-[760px]">We partner with developers across countries and sell their projects internationally through a referral program.</p></Reveal>
+        <Reveal><p className="h-display max-w-[760px]">We partner with developers across countries and connect Australian buyers to their projects through a referral program.</p></Reveal>
         <div className="mt-20 grid gap-12 md:grid-cols-4">
           {steps.map(([n, t, d], i) => <Reveal key={n} delay={i * 100}><p className="eyebrow text-mute">{n}</p><h3 className="h-sub mt-3 uppercase">{t}</h3><p className="mt-3 text-ink/75">{d}</p></Reveal>)}
         </div>

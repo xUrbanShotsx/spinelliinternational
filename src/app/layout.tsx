@@ -9,7 +9,7 @@ const loew = Montserrat({ variable: "--font-loew", subsets: ["latin"], weight: [
 
 export const metadata: Metadata = {
   title: "Spinelli International | International Real Estate",
-  description: "Spinelli International is a privately owned, non-franchised international real estate network — one brand, one buyer network, one standard of execution.",
+  description: "Spinelli International connects Australian buyers to international property projects. Based in New South Wales, established over 12 years ago.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -48,7 +48,7 @@ export const listings: Listing[] = [
 export const regions = ["Europe", "Middle East", "Asia Pacific", "Americas"] as const;
 
 export const offices = [
-  { name: "London", region: "Europe", hq: true, lat: 51.5, lng: -0.12 },
+  { name: "London", region: "Europe", lat: 51.5, lng: -0.12 },
   { name: "Paris", region: "Europe", lat: 48.85, lng: 2.35 },
   { name: "Lisbon", region: "Europe", lat: 38.72, lng: -9.14 },
   { name: "Monaco", region: "Europe", lat: 43.73, lng: 7.42 },
@@ -58,7 +58,7 @@ export const offices = [
   { name: "Singapore", region: "Asia Pacific", lat: 1.35, lng: 103.82 },
   { name: "Hong Kong", region: "Asia Pacific", lat: 22.32, lng: 114.17 },
   { name: "Bali", region: "Asia Pacific", lat: -8.65, lng: 115.21 },
-  { name: "Sydney", region: "Asia Pacific", lat: -33.87, lng: 151.2 },
+  { name: "Sydney", region: "Asia Pacific", hq: true, lat: -33.87, lng: 151.2 },
   { name: "New York", region: "Americas", lat: 40.71, lng: -74.0 },
   { name: "Miami", region: "Americas", lat: 25.76, lng: -80.19 },
   { name: "Los Angeles", region: "Americas", lat: 34.05, lng: -118.24 },
