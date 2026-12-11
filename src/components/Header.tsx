@@ -3,20 +3,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Wordmark from "./Wordmark";
-import { regions } from "@/lib/data";
+import ArrowLink from "./Arrow";
+import { news, regions } from "@/lib/data";
 
-const property = [
-  ["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"],
-  ["Private Viewings", "/contact"], ["Off-Market", "/contact"],
-];
+const property: [string, string][] = [["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"], ["Upcoming Auctions", "/contact"], ["Upcoming Inspections", "/contact"]];
 
 export default function Header() {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dd, setDd] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
   const home = path === "/";
-  const solid = !home || scrolled || open;
+  const light = home && !scrolled && !open;
 
   useEffect(() => {
     const f = () => setScrolled(window.scrollY > 40);
@@ -26,57 +25,68 @@ export default function Header() {
   useEffect(() => { setOpen(false); setDd(null); }, [path]);
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
 
-  const Item = ({ id, label, items }: { id: string; label: string; items: string[][] }) => (
+  const Drop = ({ id, label, items }: { id: string; label: string; items: [string, string][] }) => (
     <div className="relative" onMouseEnter={() => setDd(id)} onMouseLeave={() => setDd(null)}>
-      <button className="label flex items-center gap-1.5 h-[72px]" onClick={() => setDd(dd === id ? null : id)}>
+      <button className="label !text-[10px] flex h-[56px] items-center gap-2" onClick={() => setDd(dd === id ? null : id)}>
         {label}
-        <svg width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor"><path d="M1 1l3 3 3-3" /></svg>
+        <svg width="7" height="4" viewBox="0 0 8 5" fill="none" stroke="currentColor" className={`transition-transform ${dd === id ? "rotate-180" : ""}`}><path d="M1 1l3 3 3-3" /></svg>
       </button>
-      <div className={`absolute right-0 top-[64px] min-w-[210px] bg-white text-ink py-3 shadow-[0_10px_40px_rgba(0,0,0,.08)] transition-all duration-200 ${dd === id ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-1"}`}>
-        {items.map(([t, h]) => <Link key={t} href={h} className="block px-6 py-2 label hover:bg-mist">{t}</Link>)}
-      </div>
+      <ul className={`absolute left-[-6px] top-[48px] min-w-[170px] bg-white py-3 text-ink shadow-[0_6px_30px_rgba(0,0,0,.12)] transition-all duration-200 ${dd === id ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}>
+        {items.map(([t, h]) => <li key={t}><Link href={h} className="block px-4 py-[5px] text-[9px] font-medium uppercase tracking-[1px] hover:text-mute">{t}</Link></li>)}
+      </ul>
     </div>
   );
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${solid ? "bg-white text-ink border-b border-line" : "bg-transparent text-white border-b border-transparent"}`}>
-        <div className="wrap flex h-[72px] items-center justify-between">
-          <Link href="/" aria-label="Spinelli International home" className="text-[22px]"><Wordmark /></Link>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${light ? "bg-transparent text-white" : "bg-white text-ink"}`}>
+        <div className="flex h-[56px] items-center justify-between px-5 md:px-12">
+          <Link href="/" aria-label="Spinelli International home" className="text-[20px] leading-none"><Wordmark /></Link>
           <nav className="flex items-center gap-8">
-            <div className="hidden md:flex items-center gap-8">
-              <Item id="p" label="Property" items={property} />
-              <Link href="/sell-with-us" className="label">Sell With Us</Link>
-              <Item id="r" label="Region" items={regions.map((r) => [r, `/property?r=${encodeURIComponent(r)}`])} />
+            <div className="hidden items-center gap-8 md:flex">
+              <Drop id="p" label="Property" items={property} />
+              <Link href="/sell-with-us" className="label !text-[10px]">Sell With Us</Link>
+              <Drop id="r" label="Region" items={regions.map((r) => [r, `/property?r=${encodeURIComponent(r)}`] as [string, string])} />
             </div>
-            <button aria-label="Menu" onClick={() => setOpen(!open)} className="flex h-10 w-8 flex-col items-end justify-center gap-[6px]">
-              <span className={`h-px bg-current transition-all ${open ? "w-6 translate-y-[3.5px] rotate-45" : "w-6"}`} />
-              <span className={`h-px bg-current transition-all ${open ? "w-6 -translate-y-[3.5px] -rotate-45" : "w-4"}`} />
+            <button aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="relative h-6 w-6">
+              {open ? (
+                <svg viewBox="0 0 24 24" className="h-5 w-5 m-auto" stroke="currentColor" fill="none"><path d="M5 5l14 14M19 5L5 19" /></svg>
+              ) : (
+                <span className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center gap-[5px]"><i className="block h-px w-[18px] bg-current" /><i className="block h-px w-[18px] bg-current" /></span>
+              )}
             </button>
           </nav>
         </div>
       </header>
 
-      <div className={`fixed inset-0 z-40 bg-white pt-[72px] transition-all duration-500 ${open ? "opacity-100 visible" : "opacity-0 invisible"}`}>
-        <div className="wrap grid h-full gap-10 overflow-y-auto py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-          <ul className="space-y-3">
-            {[["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"], ["Sell With Us", "/sell-with-us"], ["Offices", "/offices"], ["Team", "/team"]].map(([t, h], i) => (
-              <li key={t} style={{ transitionDelay: `${open ? 120 + i * 60 : 0}ms` }} className={`transition-all duration-700 ${open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
-                <Link href={h} className="text-[40px] leading-[1.15] font-medium tracking-[0.3px] hover:text-mute md:text-[56px]">{t}</Link>
-              </li>
-            ))}
-          </ul>
-          <div>
-            <p className="eyebrow mb-4 text-mute">Company</p>
-            <ul className="space-y-2.5 text-[18px]">
-              {[["About", "/about"], ["News & Media", "/news"], ["Contact", "/contact"]].map(([t, h]) => <li key={t}><Link href={h} className="hover:text-mute">{t}</Link></li>)}
+      <div className={`fixed inset-0 z-40 overflow-y-auto bg-white transition-opacity duration-500 ${open ? "visible opacity-100" : "invisible opacity-0"}`}>
+        <div className="mx-auto flex min-h-full max-w-[1536px] flex-col justify-between px-5 pb-10 pt-[96px] md:px-12">
+          <div className="grid gap-10 md:grid-cols-[1fr_auto_auto] md:gap-0">
+            <div className="hidden md:block" />
+            <ul className="space-y-[10px] md:mr-[calc(14vw)]">
+              {[["Offices", "/offices"], ["Team", "/team"], ["LinkedIn", "#"], ["Instagram", "#"], ["Podcast", "#"]].map(([t, h]) => <li key={t}><Link href={h} className="label !text-[10px] hover:text-mute">{t}</Link></li>)}
+            </ul>
+            <ul className="space-y-[6px] md:w-[30vw]">
+              {[["About", "/about"], ["Sell With Us", "/sell-with-us"], ["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"], ["Upcoming Auctions", "/contact"], ["Upcoming Inspections", "/contact"], ["Advocacy", "/about"], ["Media", "/news"], ["Corporate", "/about"]].map(([t, h]) => (
+                <li key={t}><Link href={h} className="text-[22px] leading-[32px] tracking-[0.2px] hover:text-mute">{t}</Link></li>
+              ))}
             </ul>
           </div>
-          <div>
-            <p className="eyebrow mb-4 text-mute">Regions</p>
-            <ul className="space-y-2.5 text-[18px]">
-              {regions.map((r) => <li key={r}><Link href={`/property?r=${encodeURIComponent(r)}`} className="hover:text-mute">{r}</Link></li>)}
-            </ul>
+          <div className="mt-16 grid gap-10 md:grid-cols-[1fr_1fr] md:items-end">
+            <Link href="/news" className="flex max-w-[460px] items-center gap-4 bg-[#f2f2f2] p-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={news[0].image} alt="" className="h-[64px] w-[80px] object-cover" />
+              <div><span className="chip">Company</span><p className="mt-1 text-[11px] leading-[16px]">{news[0].title}</p><span className="arrow-link mt-2 !text-[9px]">Read More <svg viewBox="0 0 26 8" fill="none" stroke="currentColor"><path d="M0 4h25M22 1l3 3-3 3" /></svg></span></div>
+            </Link>
+            <div className="md:ml-auto md:w-[500px]">
+              <p className="eyebrow mb-3 !text-[9px]">Subscribe to Spinelli News</p>
+              {sent ? <p className="eyebrow">Thank you.</p> : (
+                <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+                  <input required type="email" placeholder="Email" className="w-full border-0 border-b border-line bg-transparent py-2 text-[11px] outline-none placeholder:text-ink" />
+                  <div className="flex items-center border-b border-line"><input placeholder="Contact Number" className="flex-1 bg-transparent py-2 text-[11px] outline-none placeholder:text-ink" /><button className="eyebrow !text-[9px]">Subscribe</button></div>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </div>

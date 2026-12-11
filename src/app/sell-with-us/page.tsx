@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Reveal from "@/components/Reveal";
 import { img } from "@/lib/data";
 
@@ -10,7 +11,7 @@ export default function Sell() {
       <section className="relative h-[70svh] min-h-[420px] bg-black text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img("villa2", 2200)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
-        <div className="wrap relative flex h-full items-end pb-14"><h1 className="h-display lg max-w-[680px]">Sell with the world&apos;s attention.</h1></div>
+        <div className="wrap relative flex h-full items-end pb-14"><h1 className="h-display max-w-[680px]">Sell with the world&apos;s attention.</h1></div>
       </section>
       <section className="wrap py-[100px]">
         <div className="grid gap-12 md:grid-cols-4">

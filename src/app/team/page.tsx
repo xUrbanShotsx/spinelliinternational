@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Reveal from "@/components/Reveal";
 import { img, team } from "@/lib/data";
 
@@ -6,8 +7,10 @@ const pics = ["modern", "lounge", "interior", "kitchen", "bedroom", "white", "gl
 
 export default function Team() {
   return (
-    <div className="wrap pb-[100px] pt-[140px]">
-      <h1 className="h-display lg mb-14">The people.</h1>
+    <>
+    <Breadcrumbs trail={[["Team"]]} />
+    <div className="wrap pb-[100px] pt-[60px]">
+      <h1 className="h-display mb-14">The people.</h1>
       <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
         {team.map((p, i) => (
           <Reveal key={p.name} delay={(i % 4) * 90}>
@@ -19,5 +22,6 @@ export default function Team() {
         ))}
       </div>
     </div>
+    </>
   );
 }

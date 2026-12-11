@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import PropertySearch from "@/components/PropertySearch";
 import type { Status } from "@/lib/data";
 
@@ -11,7 +12,7 @@ async function Results({ searchParams }: Pick<PageProps<"/property">, "searchPar
   const status: Status = s === "sold" || s === "projects" ? s : "buy";
   return (
     <>
-      <h1 className="h-display lg mb-10">{r ? `Property in ${r}` : "Property done properly."}</h1>
+      <h1 className="h-display mb-10 mt-[60px]">{r ? `Property in ${r}` : "Curated by Spinelli. Chosen by You."}</h1>
       <PropertySearch key={`${status}-${r}`} initialStatus={status} initialRegion={r} />
     </>
   );
@@ -19,10 +20,13 @@ async function Results({ searchParams }: Pick<PageProps<"/property">, "searchPar
 
 export default function Property({ searchParams }: PageProps<"/property">) {
   return (
-    <div className="wrap min-h-[80vh] pb-[100px] pt-[140px]">
-      <Suspense fallback={<h1 className="h-display lg mb-10">Property done properly.</h1>}>
+    <>
+    <Breadcrumbs trail={[["Property"]]} />
+    <div className="wrap min-h-[80vh] pb-[100px]">
+      <Suspense fallback={<h1 className="h-display mb-10 mt-[60px]">Curated by Spinelli. Chosen by You.</h1>}>
         <Results searchParams={searchParams} />
       </Suspense>
     </div>
+    </>
   );
 }

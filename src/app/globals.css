@@ -32,15 +32,15 @@ button { font: inherit; letter-spacing: inherit; cursor: pointer; }
 img { display: block; }
 ::selection { background: #333; color: #fff; }
 
-.wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+.wrap { width: 100%; max-width: 1536px; margin: 0 auto; padding: 0 48px; }
 @media (max-width: 768px) { .wrap { padding: 0 20px; } }
 
 .h-display { font-size: 32px; line-height: 42px; font-weight: 500; letter-spacing: 0.3px; }
-@media (min-width: 1024px) { .h-display.lg { font-size: 44px; line-height: 56px; } }
+.h-display.lg { font-size: 32px; line-height: 42px; }
 .h-sub { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0.2px; }
-.eyebrow { font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; }
+.eyebrow { font-size: 10px; line-height: 16px; font-weight: 500; letter-spacing: 1.4px; text-transform: uppercase; }
 .lead { font-size: 18px; line-height: 28px; font-weight: 400; letter-spacing: 0.2px; }
-.label { font-size: 12px; line-height: 20px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; }
+.label { font-size: 11px; line-height: 18px; font-weight: 500; letter-spacing: 1.1px; text-transform: uppercase; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -77,3 +77,8 @@ textarea.field-box { height: auto; padding: 12px 14px; text-transform: none; let
 .kb { animation: kb 14s ease-out forwards; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+.arrow-link { display: inline-flex; align-items: center; gap: 12px; font-size: 10px; font-weight: 500; letter-spacing: 1.4px; text-transform: uppercase; }
+.arrow-link svg { width: 26px; height: 8px; transition: transform .3s; }
+.arrow-link:hover svg { transform: translateX(6px); }
+.chip { display: inline-block; background: #f0f0f0; padding: 2px 10px; font-size: 9px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; }

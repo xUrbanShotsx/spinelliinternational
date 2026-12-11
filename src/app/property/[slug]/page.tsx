@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import PropertyCard from "@/components/PropertyCard";
 import { fmt, listings } from "@/lib/data";
 
@@ -12,7 +13,8 @@ export default async function Listing({ params }: PageProps<"/property/[slug]">)
   const more = listings.filter((x) => x.slug !== l.slug && x.status === l.status).slice(0, 4);
   return (
     <>
-      <section className="relative h-[80svh] min-h-[480px] bg-black">
+      <Breadcrumbs trail={[["Property", "/property"], [l.address]]} />
+      <section className="relative mt-6 h-[80svh] min-h-[480px] bg-black">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={l.image} alt={l.address} className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />

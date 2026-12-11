@@ -1,20 +1,18 @@
 import Link from "next/link";
-import { fmt, type Listing } from "@/lib/data";
+import type { Listing } from "@/lib/data";
 
-export default function PropertyCard({ l }: { l: Listing }) {
+export default function PropertyCard({ l, wide = false }: { l: Listing; wide?: boolean }) {
   return (
     <Link href={`/property/${l.slug}`} className="group block">
-      <div className="img-zoom relative aspect-[4/3] bg-stone">
+      <div className={`img-zoom relative bg-stone ${wide ? "aspect-[880/443]" : "aspect-[432/444]"} max-md:aspect-[4/3]`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={l.image} alt={l.address} loading="lazy" className="h-full w-full object-cover" />
-        {l.status !== "buy" && <span className="eyebrow absolute left-4 top-4 bg-white px-3 py-1.5">{l.status === "sold" ? "Sold" : "Project"}</span>}
+        <div className="absolute inset-x-0 bottom-0 flex gap-5 bg-gradient-to-t from-black/50 to-transparent px-4 pb-3 pt-10 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span className="eyebrow">{l.beds} Bed</span><span className="eyebrow">{l.baths} Bath</span><span className="eyebrow">{l.cars} Car</span><span className="eyebrow">{l.size}sqm</span>
+        </div>
       </div>
-      <div className="mt-4 flex items-center gap-4 label text-ink/80">
-        <span>{l.beds} Bed</span><span>{l.baths} Bath</span><span>{l.cars} Car</span><span>{l.size.toLocaleString()}sqm</span>
-      </div>
-      <h3 className="mt-2 h-sub uppercase">{l.address}</h3>
-      <p className="label text-mute">{l.city}, {l.country}</p>
-      <p className="mt-1 label">{l.status === "sold" ? "Sold" : fmt(l.price)}</p>
+      <h3 className="mt-5 text-[11px] font-medium uppercase leading-[18px] tracking-[1.1px]">{l.address}</h3>
+      <p className="text-[11px] font-medium uppercase leading-[18px] tracking-[1.1px]">{l.city} {l.country}</p>
     </Link>
   );
 }

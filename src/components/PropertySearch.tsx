@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import PropertyCard from "./PropertyCard";
+import ArrowLink from "./Arrow";
 import { listings, type Status } from "@/lib/data";
 
 const cities = Array.from(new Set(listings.map((l) => l.city))).sort();
@@ -64,7 +65,7 @@ export default function PropertySearch({ initialStatus = "buy", initialRegion = 
       </form>
 
       <div className="mt-6 flex items-center justify-between border-y border-line py-3">
-        <span className="label text-mute">{results.length} {results.length === 1 ? "property" : "properties"}</span>
+        <span className="label !text-[10px]">{results.length} {results.length === 1 ? "Result" : "Results"}</span>
         <label className="flex items-center gap-4 label">Sort
           <select value={sort} onChange={(e) => setSort(e.target.value)} className="border border-line bg-white px-3 py-2 text-[11px] uppercase tracking-[1px] outline-none">
             <option value="high">Price High</option><option value="low">Price Low</option><option value="feat">Featured</option>
@@ -73,9 +74,19 @@ export default function PropertySearch({ initialStatus = "buy", initialRegion = 
       </div>
 
       {results.length ? (
-        <div className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">{results.map((l) => <PropertyCard key={l.slug} l={l} />)}</div>
+        <div className="mt-12 space-y-12">
+          {Array.from({ length: Math.ceil(results.length / 2) }, (_, row) => {
+            const pair = results.slice(row * 2, row * 2 + 2);
+            const flip = row % 2 === 1;
+            return (
+              <div key={row} className={`grid gap-x-8 gap-y-12 ${flip ? "md:grid-cols-[432fr_880fr]" : "md:grid-cols-[880fr_432fr]"}`}>
+                {pair.map((l, k) => <PropertyCard key={l.slug} l={l} wide={flip ? k === 1 : k === 0} />)}
+              </div>
+            );
+          })}
+        </div>
       ) : <p className="py-24 text-center text-mute">No properties match your search.</p>}
-      {showMore && <div className="mt-14 text-center"><a href="/property" className="btn ghost">View All</a></div>}
+      {showMore && <div className="mt-16"><ArrowLink href="/property">View All</ArrowLink></div>}
     </div>
   );
 }
