@@ -65,9 +65,9 @@ export const offices = [
 ];
 
 export const team = [
-  { name: "Paul Spinelli", role: "Director", photo: "/team/paul-spinelli.jpg" },
-  { name: "Adam Spinelli", role: "Director", photo: "/team/adam-spinelli.jpg" },
-  { name: "Jye Sanjurjo", role: "Director, International", photo: "/team/jye-sanjurjo.jpg" },
+  { name: "Paul Spinelli", role: "Licensee in Charge", photo: "/team/paul-spinelli.jpg" },
+  { name: "Adam Spinelli", role: "Sales Manager", photo: "/team/adam-spinelli.jpg" },
+  { name: "Jye Sanjurjo", role: "Sales Agent", photo: "/team/jye-sanjurjo.jpg" },
 ];
 
 export const news = [
