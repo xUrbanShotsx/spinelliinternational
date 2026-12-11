@@ -33,11 +33,11 @@ export default function Footer() {
               {["Instagram", "YouTube", "LinkedIn", "Podcast"].map((s) => <li key={s}><a href="#" className="text-[10px] font-medium uppercase tracking-[1.4px] text-white/75 hover:text-white">{s}</a></li>)}
             </ul>
             <ul className="space-y-[6px]">
-              {[["Contact", "/contact"], ["Newsletter", "/contact"], ["Privacy & Terms", "/contact"]].map(([t, h]) => <li key={t}><Link href={h} className="text-[10px] font-medium uppercase tracking-[1.4px] text-white/75 hover:text-white">{t}</Link></li>)}
+              {[["Contact", "/contact"], ["Newsletter", "/contact"], ["Privacy & Terms", "/privacy-terms"]].map(([t, h]) => <li key={t}><Link href={h} className="text-[10px] font-medium uppercase tracking-[1.4px] text-white/75 hover:text-white">{t}</Link></li>)}
             </ul>
           </div>
           <div className="mt-12 flex items-center justify-between text-[9px] font-medium uppercase tracking-[1.2px]">
-            <p className="flex gap-8"><span>© Spinelli International 2026</span><a href="#">Disclaimer</a></p>
+            <p className="flex gap-8"><span>© Spinelli International 2026</span><Link href="/privacy-terms#disclaimer">Disclaimer</Link></p>
             <a href="#">Site Credits</a>
           </div>
         </div>
