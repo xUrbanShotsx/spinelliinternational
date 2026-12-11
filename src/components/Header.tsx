@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Wordmark from "./Wordmark";
 import { regions } from "@/lib/data";
 
-const property: [string, string][] = [["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"], ["Upcoming Auctions", "/contact"], ["Upcoming Inspections", "/contact"]];
+const property: [string, string][] = [["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"]];
 
 export default function Header() {
   const path = usePathname();
@@ -65,7 +65,7 @@ export default function Header() {
               {[["Offices", "/offices"], ["Team", "/team"], ["LinkedIn", "#"], ["Instagram", "#"], ["Podcast", "#"]].map(([t, h]) => <li key={t}><Link href={h} className="label !text-[10px] hover:text-mute">{t}</Link></li>)}
             </ul>
             <ul className="space-y-[6px] md:w-[30vw]">
-              {[["About", "/about"], ["Partner With Us", "/partner-with-us"], ["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"], ["Upcoming Auctions", "/contact"], ["Upcoming Inspections", "/contact"], ["Advocacy", "/about"], ["Media", "/news"], ["Corporate", "/about"]].map(([t, h]) => (
+              {[["About", "/about"], ["Partner With Us", "/partner-with-us"], ["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"]].map(([t, h]) => (
                 <li key={t}><Link href={h} className="text-[22px] leading-[32px] tracking-[0.2px] hover:text-mute">{t}</Link></li>
               ))}
             </ul>
