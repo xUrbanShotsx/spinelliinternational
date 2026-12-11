@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="absolute inset-0 -z-10 bg-black/65" />
       <div className="mx-auto flex h-full max-w-[1536px] flex-col px-5 py-9 md:px-12">
         <div className="flex justify-between">
-          <Link href="/" className="text-[20px] leading-none"><Wordmark /></Link>
+          <Link href="/"><Wordmark tone="white" className="w-[140px]" /></Link>
         </div>
         <div className="mt-10 grid grid-cols-2 gap-y-10 md:mt-0 lg:grid-cols-[1fr_170px_170px_170px_170px] md:pt-0" style={{ marginTop: "0" }}>
           <div className="hidden lg:block" />

@@ -22,7 +22,7 @@ export default function HeroSlider() {
       ))}
       <div className="absolute inset-0 bg-black/25" />
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <h1 className="text-[40px] leading-none md:text-[56px]"><Wordmark /></h1>
+        <h1><Wordmark tone="white" className="w-[260px] md:w-[420px]" /><span className="sr-only">Spinelli International</span></h1>
         <p key={i} className="mt-5 text-[20px] font-normal uppercase leading-none tracking-[0.18em]">{slides[i].city}</p>
       </div>
     </section>

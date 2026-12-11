@@ -41,7 +41,7 @@ export default function Header() {
     <>
       <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${light ? "bg-transparent text-white" : "bg-white text-ink"}`}>
         <div className="flex h-[56px] items-center justify-between px-5 md:px-12">
-          <Link href="/" aria-label="Spinelli International home" className="text-[20px] leading-none"><Wordmark /></Link>
+          <Link href="/" aria-label="Spinelli International home"><Wordmark tone={light ? "white" : "black"} className="w-[140px]" /></Link>
           <nav className="flex items-center gap-8">
             <div className="hidden items-center gap-8 md:flex">
               <Drop id="p" label="Property" items={property} />

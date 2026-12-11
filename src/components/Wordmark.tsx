@@ -1,3 +1,4 @@
-export default function Wordmark({ className = "" }: { className?: string }) {
-  return <span className={className} style={{ fontWeight: 300, letterSpacing: "0.16em" }}>SPINELLI</span>;
+/* eslint-disable @next/next/no-img-element */
+export default function Wordmark({ tone = "black", className = "w-[150px]" }: { tone?: "black" | "white"; className?: string }) {
+  return <img src={`/logo-${tone}.png`} alt="Spinelli International" className={`block h-auto ${className}`} />;
 }
