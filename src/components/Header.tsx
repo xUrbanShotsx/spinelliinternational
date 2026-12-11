@@ -45,7 +45,7 @@ export default function Header() {
           <nav className="flex items-center gap-8">
             <div className="hidden items-center gap-8 md:flex">
               <Drop id="p" label="Property" items={property} />
-              <Link href="/sell-with-us" className="label !text-[10px]">Sell With Us</Link>
+              <Link href="/partner-with-us" className="label !text-[10px]">Partner With Us</Link>
               <Drop id="r" label="Region" items={regions.map((r) => [r, `/property?r=${encodeURIComponent(r)}`] as [string, string])} />
             </div>
             <button aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="relative h-6 w-6">
@@ -67,7 +67,7 @@ export default function Header() {
               {[["Offices", "/offices"], ["Team", "/team"], ["LinkedIn", "#"], ["Instagram", "#"], ["Podcast", "#"]].map(([t, h]) => <li key={t}><Link href={h} className="label !text-[10px] hover:text-mute">{t}</Link></li>)}
             </ul>
             <ul className="space-y-[6px] md:w-[30vw]">
-              {[["About", "/about"], ["Sell With Us", "/sell-with-us"], ["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"], ["Upcoming Auctions", "/contact"], ["Upcoming Inspections", "/contact"], ["Advocacy", "/about"], ["Media", "/news"], ["Corporate", "/about"]].map(([t, h]) => (
+              {[["About", "/about"], ["Partner With Us", "/partner-with-us"], ["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"], ["Upcoming Auctions", "/contact"], ["Upcoming Inspections", "/contact"], ["Advocacy", "/about"], ["Media", "/news"], ["Corporate", "/about"]].map(([t, h]) => (
                 <li key={t}><Link href={h} className="text-[22px] leading-[32px] tracking-[0.2px] hover:text-mute">{t}</Link></li>
               ))}
             </ul>

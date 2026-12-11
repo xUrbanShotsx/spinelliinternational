@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import ArrowLink from "@/components/Arrow";
 import { img, news, offices } from "@/lib/data";
 
-const cols = [["Property", "/property", "villa1"], ["Sell With Us", "/sell-with-us", "interior"], ["Projects", "/property?s=projects", "tower"], ["People", "/team", "lounge"]] as const;
+const cols = [["Property", "/property", "villa1"], ["Partner With Us", "/partner-with-us", "interior"], ["Projects", "/property?s=projects", "tower"], ["People", "/team", "lounge"]] as const;
 const press = ["FINANCIAL TIMES", "Forbes", "Robb Report", "Bloomberg", "The Times", "Wallpaper*", "ARCHITECTURAL DIGEST", "BOSS", "CNBC", "Gulf News", "Tatler", "COUNTRY & TOWN HOUSE", "CNN"];
 
 export default function Home() {
