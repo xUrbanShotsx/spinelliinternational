@@ -9,7 +9,6 @@ import ArrowLink from "@/components/Arrow";
 import { img, news, offices } from "@/lib/data";
 
 const cols = [["Property", "/property", "villa1"], ["Partner With Us", "/partner-with-us", "interior"], ["Projects", "/property?s=projects", "tower"], ["People", "/team", "lounge"]] as const;
-const press = ["FINANCIAL TIMES", "Forbes", "Robb Report", "Bloomberg", "The Times", "Wallpaper*", "ARCHITECTURAL DIGEST", "BOSS", "CNBC", "Gulf News", "Tatler", "COUNTRY & TOWN HOUSE", "CNN"];
 
 export default function Home() {
   return (
@@ -91,16 +90,6 @@ export default function Home() {
       <section className="wrap bg-white pb-[100px] pt-[90px]">
         <Reveal><h2 className="text-[20px] font-medium leading-[28px]">The Spinelli Advantage.<br />In 2026 alone, Spinelli International generated:</h2></Reveal>
         <div className="mt-[33px]"><Stats /></div>
-      </section>
-
-      {/* press */}
-      <section className="wrap bg-white pb-[100px]">
-        <div className="border-t border-line pt-[112px]">
-          <p className="eyebrow !text-[9px]">Selected Press</p>
-          <div className="mt-10 grid grid-cols-2 items-center gap-y-10 text-center md:grid-cols-6">
-            {press.map((p, i) => <span key={p} className={`px-2 text-[16px] tracking-[0.04em] text-[#9a9a9a] ${i % 3 === 0 ? "font-serif" : i % 3 === 1 ? "font-bold tracking-[0.12em]" : "font-light tracking-[0.1em]"}`}>{p}</span>)}
-          </div>
-        </div>
       </section>
 
       {/* news */}
