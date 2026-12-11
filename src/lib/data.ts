@@ -65,14 +65,9 @@ export const offices = [
 ];
 
 export const team = [
-  { name: "Marco Spinelli", role: "Founder & Managing Director", office: "London" },
-  { name: "Elena Rossi", role: "Director, Europe", office: "Monaco" },
-  { name: "Omar Al-Farsi", role: "Director, Middle East", office: "Dubai" },
-  { name: "Mei Lin Tan", role: "Director, Asia Pacific", office: "Singapore" },
-  { name: "Daniel Whitfield", role: "Director, Americas", office: "New York" },
-  { name: "Sofia Almeida", role: "Head of Private Clients", office: "Lisbon" },
-  { name: "James Okafor", role: "Head of Projects", office: "Dubai" },
-  { name: "Chloé Martin", role: "Head of Marketing", office: "Paris" },
+  { name: "Paul Spinelli", role: "Director", photo: "/team/paul-spinelli.jpg" },
+  { name: "Adam Spinelli", role: "Director", photo: "/team/adam-spinelli.jpg" },
+  { name: "Jye Sanjurjo", role: "Director, International", photo: "/team/jye-sanjurjo.jpg" },
 ];
 
 export const news = [
