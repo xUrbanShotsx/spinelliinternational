@@ -3,8 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Wordmark from "./Wordmark";
-import ArrowLink from "./Arrow";
-import { news, regions } from "@/lib/data";
+import { regions } from "@/lib/data";
 
 const property: [string, string][] = [["Buy", "/property?s=buy"], ["Sold", "/property?s=sold"], ["Projects", "/property?s=projects"], ["Upcoming Auctions", "/contact"], ["Upcoming Inspections", "/contact"]];
 
@@ -13,7 +12,6 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dd, setDd] = useState<string | null>(null);
-  const [sent, setSent] = useState(false);
   const home = path === "/";
   const light = home && !scrolled && !open;
 
@@ -71,22 +69,6 @@ export default function Header() {
                 <li key={t}><Link href={h} className="text-[22px] leading-[32px] tracking-[0.2px] hover:text-mute">{t}</Link></li>
               ))}
             </ul>
-          </div>
-          <div className="mt-16 grid gap-10 md:grid-cols-[1fr_1fr] md:items-end">
-            <Link href="/news" className="flex max-w-[460px] items-center gap-4 bg-[#f2f2f2] p-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={news[0].image} alt="" className="h-[64px] w-[80px] object-cover" />
-              <div><span className="chip">Company</span><p className="mt-1 text-[11px] leading-[16px]">{news[0].title}</p><span className="arrow-link mt-2 !text-[9px]">Read More <svg viewBox="0 0 26 8" fill="none" stroke="currentColor"><path d="M0 4h25M22 1l3 3-3 3" /></svg></span></div>
-            </Link>
-            <div className="md:ml-auto md:w-[500px]">
-              <p className="eyebrow mb-3 !text-[9px]">Subscribe to Spinelli News</p>
-              {sent ? <p className="eyebrow">Thank you.</p> : (
-                <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-                  <input required type="email" placeholder="Email" className="w-full border-0 border-b border-line bg-transparent py-2 text-[11px] outline-none placeholder:text-ink" />
-                  <div className="flex items-center border-b border-line"><input placeholder="Contact Number" className="flex-1 bg-transparent py-2 text-[11px] outline-none placeholder:text-ink" /><button className="eyebrow !text-[9px]">Subscribe</button></div>
-                </form>
-              )}
-            </div>
           </div>
         </div>
       </div>
