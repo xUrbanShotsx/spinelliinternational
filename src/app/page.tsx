@@ -72,9 +72,9 @@ export default function Home() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={img("dubai", 2400)} alt="" className="h-full w-full object-cover grayscale" />
           <div className="absolute inset-0 bg-black/25" />
-          <h2 className="h-display absolute bottom-[200px] left-5 text-white md:left-12">Act local. Think Global.</h2>
+          <h2 className="h-display absolute left-5 top-[484px] z-10 text-white md:left-12">Act local. Think Global.</h2>
         </div>
-        <div className="wrap -mt-[280px] grid gap-10 lg:grid-cols-[30%_56%] lg:justify-between">
+        <div className="wrap relative z-10 -mt-[280px] grid gap-10 lg:grid-cols-[30%_56%] lg:justify-between">
           <div className="flex flex-col justify-between">
             <Reveal>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={img("interior", 900)} alt="" className="aspect-square w-full object-cover" /></Reveal>
             <div className="mt-24 md:mt-[200px]">
