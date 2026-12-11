@@ -26,7 +26,8 @@ export default function Footer() {
         <div className="mt-auto max-lg:mt-24">
           <div className="grid items-start gap-10 border-t border-white/30 pt-10 lg:grid-cols-[1fr_170px_170px_170px_170px]">
             <span className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-white/90">
-              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor"><rect x="2" y="2" width="18" height="18" rx="3" /><path d="M2 11h18" /></svg>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/s-mark-white.png" alt="Spinelli" className="h-[24px] w-auto" />
             </span>
             <ul className="space-y-[6px] lg:col-start-2">
               {["Instagram", "YouTube", "LinkedIn", "Podcast"].map((s) => <li key={s}><a href="#" className="text-[10px] font-medium uppercase tracking-[1.4px] text-white/75 hover:text-white">{s}</a></li>)}
