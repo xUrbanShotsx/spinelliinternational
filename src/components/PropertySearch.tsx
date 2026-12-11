@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import PropertyCard from "./PropertyCard";
 import ArrowLink from "./Arrow";
+import Select from "./Select";
 import { listings, type Status } from "@/lib/data";
 
 const cities = Array.from(new Set(listings.map((l) => l.city))).sort();
@@ -31,13 +32,9 @@ export default function PropertySearch({ initialStatus = "buy", initialRegion = 
     return limit ? r.slice(0, limit) : r;
   }, [applied, status, sort, limit, initialRegion]);
 
-  const num = (set: (n: number) => void) => (e: React.ChangeEvent<HTMLSelectElement>) => set(Number(e.target.value));
-  const Sel = ({ children, ...p }: React.SelectHTMLAttributes<HTMLSelectElement>) => (
-    <div className="relative">
-      <select {...p} className="field pr-5">{children}</select>
-      <svg className="pointer-events-none absolute right-0 top-[18px]" width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor"><path d="M1 1l3 3 3-3" /></svg>
-    </div>
-  );
+  const opts = (label: string, vals: (string | number)[], fmt: (v: string | number) => string = String) => [{ value: "", label }, ...vals.map((v) => ({ value: v, label: fmt(v) }))];
+  const price = (v: string | number) => `US$${Number(v) / 1e6}M`;
+  const n = (set: (n: number) => void) => (v: string) => set(Number(v));
 
   return (
     <div>
@@ -47,12 +44,12 @@ export default function PropertySearch({ initialStatus = "buy", initialRegion = 
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search properties" className="field pr-7 placeholder:text-ink" />
             <svg className="absolute right-0 top-3" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"><circle cx="6" cy="6" r="4.5" /><path d="M9.5 9.5L13 13" /></svg>
           </div>
-          <Sel value={loc} onChange={(e) => setLoc(e.target.value)}><option value="">Location</option>{cities.map((c) => <option key={c}>{c}</option>)}</Sel>
-          <Sel value={min} onChange={num(setMin)}><option value={0}>Min Price</option>{prices.map((p) => <option key={p} value={p}>US${p / 1e6}M</option>)}</Sel>
-          <Sel value={max} onChange={num(setMax)}><option value={0}>Max Price</option>{prices.map((p) => <option key={p} value={p}>US${p / 1e6}M</option>)}</Sel>
-          <Sel value={bed} onChange={num(setBed)}><option value={0}>Bed</option>{[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}+</option>)}</Sel>
-          <Sel value={bath} onChange={num(setBath)}><option value={0}>Bath</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}+</option>)}</Sel>
-          <Sel value={car} onChange={num(setCar)}><option value={0}>Car</option>{[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n}+</option>)}</Sel>
+          <Select value={loc} onChange={setLoc} options={opts("Location", cities)} />
+          <Select value={min || ""} onChange={n(setMin)} options={opts("Min Price", prices, price)} />
+          <Select value={max || ""} onChange={n(setMax)} options={opts("Max Price", prices, price)} />
+          <Select value={bed || ""} onChange={n(setBed)} options={opts("Bed", [1, 2, 3, 4, 5, 6], (v) => `${v}+`)} />
+          <Select value={bath || ""} onChange={n(setBath)} options={opts("Bath", [1, 2, 3, 4, 5], (v) => `${v}+`)} />
+          <Select value={car || ""} onChange={n(setCar)} options={opts("Car", [1, 2, 3, 4], (v) => `${v}+`)} />
         </div>
         <div className="mt-5 flex items-center justify-between">
           <div className="flex gap-2">
@@ -66,11 +63,9 @@ export default function PropertySearch({ initialStatus = "buy", initialRegion = 
 
       <div className="mt-6 flex items-center justify-between border-y border-line py-3">
         <span className="label !text-[10px]">{results.length} {results.length === 1 ? "Result" : "Results"}</span>
-        <label className="flex items-center gap-4 label">Sort
-          <select value={sort} onChange={(e) => setSort(e.target.value)} className="border border-line bg-white px-3 py-2 text-[11px] uppercase tracking-[1px] outline-none">
-            <option value="high">Price High</option><option value="low">Price Low</option><option value="feat">Featured</option>
-          </select>
-        </label>
+        <div className="flex items-center gap-4 label">Sort
+          <Select variant="box" align="right" className="w-[170px]" value={sort} onChange={setSort} options={[{ value: "high", label: "Price High" }, { value: "low", label: "Price Low" }, { value: "feat", label: "Featured" }]} />
+        </div>
       </div>
 
       {results.length ? (

@@ -23,7 +23,7 @@ export default function Home() {
         </Reveal>
         <div className="mt-[45px] grid gap-y-10 lg:grid-cols-[55%_32%] lg:justify-between">
           <div>
-            <div className="flex gap-[140px] eyebrow !text-[9px] leading-[22px]"><span>The Deal</span><span className="font-normal normal-case !tracking-[0.2px] !text-[11px]">Since 2014</span></div>
+            <div className="flex gap-[100px] eyebrow !text-[9px] leading-[22px]"><span>Spinelli International</span><span className="font-normal normal-case !tracking-[0.2px] !text-[11px]">Since 2014</span></div>
             <Reveal className="mt-[110px]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={img("modern", 1600)} alt="" className="aspect-square w-full object-cover" /></Reveal>
           </div>
           <div>

@@ -74,7 +74,7 @@ export const news = [
   { slug: "record-year", tag: "COMPANY", title: "Spinelli International closes record year across four continents", excerpt: "More than US$1.4 billion of international property sold in 2026, driven by cross-border buyers from the Gulf, Asia and Europe.", image: img("villa2", 1400) },
   { slug: "mayfair-record", tag: "SOLD", title: "Mayfair mews sets a street record in eleven days", excerpt: "A single international campaign, a Singapore family office and a result well above guide.", image: img("modern", 1400) },
   { slug: "dubai-outlook", tag: "MARKET", title: "Dubai prime market outlook: what overseas buyers need to know", excerpt: "Off-plan, freehold zones and the residency benefits driving demand from Europe and Asia.", image: img("dubai", 1400) },
-  { slug: "podcast-monaco", tag: "PODCAST", title: "THE DEAL: A year of Spinelli Monaco", excerpt: "Elena Rossi on building the Riviera desk and the buyers who shaped it.", image: img("pool", 1400) },
+  { slug: "podcast-monaco", tag: "PODCAST", title: "IN CONVERSATION: A year of Spinelli Monaco", excerpt: "Elena Rossi on building the Riviera desk and the buyers who shaped it.", image: img("pool", 1400) },
 ];
 
 export const fmt = (n: number) =>

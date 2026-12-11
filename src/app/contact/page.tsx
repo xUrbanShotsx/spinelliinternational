@@ -1,4 +1,5 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
+import InterestSelect from "@/components/InterestSelect";
 import { offices } from "@/lib/data";
 
 export const metadata = { title: "Contact | Spinelli International" };
@@ -16,7 +17,7 @@ export default function Contact() {
       <form className="grid gap-3 sm:grid-cols-2 self-start">
         <input className="field-box" placeholder="First name" /><input className="field-box" placeholder="Last name" />
         <input className="field-box" type="email" placeholder="Email" /><input className="field-box" placeholder="Phone" />
-        <select className="field-box sm:col-span-2"><option>I am interested in…</option><option>Buying</option><option>Partnering</option><option>Projects</option></select>
+        <InterestSelect className="sm:col-span-2" />
         <textarea className="field-box sm:col-span-2" rows={5} placeholder="Message" />
         <div className="sm:col-span-2"><button type="button" className="btn">Send</button></div>
       </form>
